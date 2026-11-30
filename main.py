@@ -1,3 +1,4 @@
+# Donut Duel: 1kg high-protein donut recipe — writes entry.txt (993 chars).
 import os
 
 RECIPE = """1kg High-Protein Donuts — pillowy inside, crisp outside. Makes 30.
@@ -20,3 +21,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
