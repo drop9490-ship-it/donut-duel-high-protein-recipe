@@ -1,24 +1,23 @@
-# Donut Duel: 1kg high-protein donut recipe — writes entry.txt (993 chars).
-import os
+# Golden 1 kg protein donuts — running this writes the recipe to entry.txt.
+from pathlib import Path
 
-RECIPE = """1kg High-Protein Donuts — pillowy inside, crisp outside. Makes 30.
+TEXT = """Golden High-Protein Donuts — one kilo batch, shatter-crisp outside and cloud-soft inside. Makes 30.
 
-Dough: 1000g high-protein flour, 11g instant yeast, 120g sugar, 15g salt, 2 large eggs (100g), 480ml warm milk (35°C), 100g soft butter, 2 tsp vanilla.
+For the dough, gather 1000 g high-protein flour, 11 g instant yeast, 120 g sugar, 15 g salt, 2 large eggs (100 g), 480 ml warm milk (35°C), 100 g soft butter and 2 tsp vanilla.
 
-Mix flour, yeast, sugar, salt. Add eggs, milk, vanilla; rest 15 min to hydrate the flour. Knead 10–12 min until smooth, then knead in butter until glossy. Proof 60–90 min at 27°C until doubled. Divide into 60g pieces, shape rings, proof 30–45 min until puffy — a poke should spring back slowly.
+Whisk the flour with the yeast, sugar and salt. Pour in the eggs, warm milk and vanilla, then leave the shaggy dough alone for 15 minutes so the flour can drink. Knead for 10 to 12 minutes until it turns smooth, then work the butter in until the dough looks glossy. Let it rise 60 to 90 minutes at 27°C until it doubles. Cut into 60 g pieces, roll into rings and let them puff for 30 to 45 minutes — a gentle poke should bounce back slowly.
 
-Fry at 175°C, 60–75 sec a side, 3–4 at a time. Drain on a wire rack.
+Fry at 175°C for 60 to 75 seconds per side, three or four rings at a time, then lift onto a wire rack to drain.
 
-Toppings: (1) Vanilla glaze — 200g icing sugar, 3 tbsp milk, 1 tsp vanilla. (2) Chocolate ganache — 100ml hot cream over 150g dark chocolate, stir glossy, dip, scatter chopped hazelnuts.
+To finish, pick a topping: (1) vanilla glaze from 200 g icing sugar, 3 tbsp milk and 1 tsp vanilla; (2) chocolate ganache from 100 ml hot cream poured over 150 g dark chocolate, stirred glossy, then a dip and a shower of chopped hazelnuts.
 
-Tips: hold oil at 175°C — cooler soaks in greasy, hotter browns outside raw inside. Never over-proof, or donuts collapse and drink oil. Oil your hands, don't dust flour while kneading, or the crumb turns dense and dry."""
+Keep the oil at 175°C — cooler oil soaks in greasy, hotter oil browns the outside while the middle stays raw. Never let the rings over-proof or they collapse and drink oil. Oil your hands instead of dusting flour while you knead, or the crumb turns dense and dry."""
 
-def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(RECIPE)
+def write_entry():
+    target = Path("/output/entry.txt")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(TEXT, encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
-
+    write_entry()
